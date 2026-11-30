@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0.5.8
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:    GPLv2
 URL:        https://github.com/dlundqvist/xone
@@ -17,6 +17,8 @@ BuildRequires:  sed
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:   %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
 Requires:   dkms
+Requires(post): dkms
+Requires(preun): dkms
 
 %description
 Linux kernel driver for Xbox One and Xbox Series X|S accessories.
@@ -50,6 +52,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0.5.8-3
+- Require dkms for the scriptlets.
+
 * Thu Jul 16 2026 Simone Caronni <negativo17@gmail.com> - 0.5.8-2
 - Do not override xpad for wired use case.
 
