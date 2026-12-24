@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0.6.0
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:    GPLv2
 URL:        https://github.com/dlundqvist/xone
@@ -15,6 +15,8 @@ BuildRequires:  sed
 
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:   %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
+Requires:   dkms-xpadneo
+Requires:   dkms-xpad-noone
 Requires:   dkms
 Requires(post): dkms
 Requires(preun): dkms
@@ -29,11 +31,6 @@ sed -i \
     -e 's|#VERSION#|%{version}|g' \
     -e 's|kernel/drivers/input/joystick|extra|g' \
     dkms.conf
-
-# Dongle only, leave wired controllers to xpad:
-sed -i -e 's/^XONE_WIRED ?= 1$/XONE_WIRED := 0/' Kbuild
-wired=$(sed -n 's/^BUILT_MODULE_NAME\[\([0-9]*\)\]="xone_wired"$/\1/p' dkms.conf)
-sed -i -e "/\[${wired:?}\]=/d" dkms.conf
 
 find . -type f -name '*.c' -exec sed -i "s/#VERSION#/%{version}/" {} \;
 
@@ -56,6 +53,10 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-2
+- Enable xone_wired again, xpad is replaced by xpad-noone.
+- Require dkms-xpadneo and dkms-xpad-noone.
+
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-1
 - Update to 0.6.0.
 - Replace the wired removal patch with the upstream dongle only option.
