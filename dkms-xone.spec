@@ -11,6 +11,7 @@ BuildArch:  noarch
 
 Source0:    %{url}/archive/v%{version}.tar.gz#/%{dkms_name}-%{version}.tar.gz
 
+BuildRequires:  dkms-rpm-macros
 BuildRequires:  sed
 
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
@@ -40,14 +41,10 @@ mkdir -p %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 cp -fr auth bus driver transport Kbuild dkms.conf %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 
 %post
-dkms add -m %{dkms_name} -v %{version} -q --rpm_safe_upgrade || :
-# Rebuild and make available for the currently running kernel:
-dkms build -m %{dkms_name} -v %{version} -q --force
-dkms install -m %{dkms_name} -v %{version} -q --force
+%dkms_post
 
 %preun
-# Remove all versions from DKMS registry:
-dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
+%dkms_preun
 
 %files
 %{_usrsrc}/%{dkms_name}-%{version}
@@ -56,6 +53,7 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-2
 - Enable xone_wired again, xpad is replaced by xpad-noone.
 - Require dkms-xpadneo and dkms-xpad-noone.
+- Use the dkms scriptlet macros.
 
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-1
 - Update to 0.6.0.
