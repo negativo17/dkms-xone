@@ -2,8 +2,8 @@
 %global dkms_name xone
 
 Name:       dkms-%{dkms_name}
-Version:    0.6.0
-Release:    2%{?dist}
+Version:    0.6.1
+Release:    1%{?dist}
 Summary:    Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:    GPLv2
 URL:        https://github.com/dlundqvist/xone
@@ -50,6 +50,9 @@ cp -fr auth bus driver transport Kbuild dkms.conf %{buildroot}%{_usrsrc}/%{dkms_
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Fri Dec 25 2026 Simone Caronni <negativo17@gmail.com> - 0.6.1-1
+- Update to 0.6.1.
+
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.6.0-2
 - Enable xone_wired again, xpad is replaced by xpad-noone.
 - Require dkms-xpadneo and dkms-xpad-noone.
