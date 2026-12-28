@@ -2,7 +2,7 @@
 %global dkms_name xone
 
 Name:       dkms-%{dkms_name}
-Version:    0.6.1
+Version:    0.6.2
 Release:    1%{?dist}
 Summary:    Linux kernel driver for Xbox One and Xbox Series X|S accessories
 License:    GPLv2
@@ -50,6 +50,9 @@ cp -fr auth bus driver transport Kbuild dkms.conf %{buildroot}%{_usrsrc}/%{dkms_
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Dec 28 2026 Simone Caronni <negativo17@gmail.com> - 0.6.2-1
+- Update to 0.6.2.
+
 * Fri Dec 25 2026 Simone Caronni <negativo17@gmail.com> - 0.6.1-1
 - Update to 0.6.1.
 
